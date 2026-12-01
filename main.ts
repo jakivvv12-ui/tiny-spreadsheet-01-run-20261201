@@ -1,13 +1,13 @@
 import G from'node:fs';
-const V=process.env,I=V.MAKEFUN_INPUT_DIR||'/input',O=V.MAKEFUN_OUTPUT_DIR||'/output';
-const E=v=>[v],tp=v=>typeof v,e=v=>tp(v)=='object'&&v,M=Math,DU=Date.UTC,A=Array.isArray,L=s=>s.toLowerCase();
+const V=process.env,I=V.MAKEFUN_INPUT_DIR||'/input',O=V.MAKEFUN_OUTPUT_DIR||'/output'
+const E=v=>[v],tp=v=>typeof v,e=v=>tp(v)=='object'&&v,M=Math,DU=Date.UTC,A=Array.isArray,L=s=>s.toLowerCase()
 const[DIV,VAL,REF,NAME,NA,NUM,CIRC]='#DIV/0! #VALUE! #REF! #NAME? #N/A #NUM! #CIRC!'.split` `.map(E),TN='number',TS='string',TB='boolean';
 const tn=v=>{if(tp(v)==TN)return v;if(tp(v)==TB)return+v;if(v==null)return 0;const m=/^([+-]?\d*\.?\d+(e[+-]?\d+)?)(%)?$/i.exec(v.trim());if(!m)throw VAL;return+m[1]/(m[3]?100:1)};
 const tt=v=>{if(tp(v)==TS)return v;if(v==null)return'';if(tp(v)==TB)return v?'TRUE':'FALSE';return+v.toPrecision(15)+''};
 const tb=v=>{if(tp(v)==TB)return v;if(tp(v)==TN)return!!v;if(v==null)return false;const s=L(v);if(s!='true'&&s!='false')throw VAL;return s=='true'};
 const ty=v=>'nsb'.indexOf(tp(v)[0]),zl=v=>[0,'',false][ty(v)],rn=(c,r)=>String.fromCharCode(65+c)+r;
 const cp=(a,b)=>{a??=zl(b??0);b??=zl(a);const d=ty(a)-ty(b);if(d)return d<0?-1:1;if(tp(a)==TN)return M.sign(a-b);if(tp(a)==TS){const x=L(a),y=L(b);return(x>y)-(x<y)}return a-b};
-let PR;
+let PR
 const pf=s=>{PR=[];const T=[...s.matchAll(/\s*(?:(\d*\.?\d+)|"((?:[^"]|"")*)"|(\$?[A-Z]\$?\d+)|([A-Z]+)|(<>|<=|>=|.))/gi)];let i=0;const P=o=>o=='^'?5:'*/'.includes(o)?4:'+-'.includes(o)?3:o=='&'?2:'=<>'.includes(o[0])?1:0,op=()=>T[i]?.[5];
 const rf=t=>{const u=t.replace(/\$/g,'').toUpperCase();return PR.push(u),[0,u,u.charCodeAt()-65,+u.slice(1)]};
 const pp=()=>{const m=T[i++];if(!m)return[4];if(m[1])return+m[1];if(m[2]!=null)return m[2].replace(/""/g,'"');if(m[3]){const r=rf(m[3]);if(op()==':'){i++;const q=rf(T[i++][3]),a=M.min(r[2],q[2]),b=M.min(r[3],q[3]),c=M.max(r[2],q[2]),d=M.max(r[3],q[3]);for(let y=b;y<=d;y++)for(let x=a;x<=c;)PR.push(rn(x++,y));return[1,a,b,c,d]}return r}if(m[4]){const u=m[4].toUpperCase();if(op()=='('){i++;const a=[];if(op()!=')')do a.push(pc(1));while(op()==','&&i++);return i++,[2,u,a]}return u=='TRUE'||u=='FALSE'?u=='TRUE':[4]}if(m[5]=='('){const x=pc(1);return i++,x}return[4]};
