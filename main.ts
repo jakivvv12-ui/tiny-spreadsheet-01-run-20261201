@@ -8,7 +8,7 @@ const tb=v=>{if(e(v))throw v;if(tp(v)==TB)return v;if(tp(v)==TN)return!!v;if(v==
 const ty=v=>'nsb'.indexOf(tp(v)[0]),zl=v=>[0,'',false][ty(v)],rn=(c,r)=>String.fromCharCode(65+c)+r;
 const cp=(a,b)=>{a??=b==null?0:zl(b);b??=zl(a);const d=ty(a)-ty(b);if(d)return d<0?-1:1;if(tp(a)==TN)return M.sign(a-b);if(tp(a)==TS){const x=a.toLowerCase(),y=b.toLowerCase();return(x>y)-(x<y)}return a-b};
 let PR;
-const pf=s=>{PR=[];const T=[...s.matchAll(/\s*(?:(\d*\.?\d+)|"((?:[^"]|"")*)"|(\$?[A-Z]\$?\d+)|([A-Z]+)|(.=|<>|.))/gi)];let i=0;const P=o=>o=='^'?5:'*/'.includes(o)?4:'+-'.includes(o)?3:o=='&'?2:'=<>'.includes(o[0])?1:0,op=()=>T[i]?.[5];
+const pf=s=>{PR=[];const T=[...s.matchAll(/\s*(?:(\d*\.?\d+)|"((?:[^"]|"")*)"|(\$?[A-Z]\$?\d+)|([A-Z]+)|(<>|<=|>=|.))/gi)];let i=0;const P=o=>o=='^'?5:'*/'.includes(o)?4:'+-'.includes(o)?3:o=='&'?2:'=<>'.includes(o[0])?1:0,op=()=>T[i]?.[5];
 const rf=t=>{const u=U(t.replace(/\$/g,''));return PR.push(u),[0,u,u.charCodeAt(0)-65,+u.slice(1)]};
 const pp=()=>{const m=T[i++];if(!m)return[4];if(m[1])return+m[1];if(m[2]!=null)return m[2].replace(/""/g,'"');if(m[3]){const r=rf(m[3]);if(op()==':'){i++;const q=rf(T[i++][3]),a=M.min(r[2],q[2]),b=M.min(r[3],q[3]),c=M.max(r[2],q[2]),d=M.max(r[3],q[3]);for(let y=b;y<=d;y++)for(let x=a;x<=c;)PR.push(rn(x++,y));return[1,a,b,c,d]}return r}if(m[4]){const u=U(m[4]);if(op()=='('){i++;const a=[];if(op()!=')')do a.push(pc(1));while(op()==','&&i++);i++;return[2,u,a]}return u=='TRUE'?true:u=='FALSE'?false:[4]}if(m[5]=='('){const x=pc(1);return i++,x}return[4]};
 const pu=()=>{const o=op();if(o=='-'||o=='+'){i++;return[o,pu()]}let x=pp();for(;op()=='%';i++)x=['%',x];return x};
